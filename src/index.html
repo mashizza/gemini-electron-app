@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+    <title>Gemini API Chat</title>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✨ Gemini Chat</h1>
+            <p>Powered by Google Generative AI</p>
+        </div>
+
+        <div class="setup-section">
+            <div class="status" id="status"></div>
+        </div>
+
+        <div class="chat-container">
+            <div class="messages" id="messages">
+                <div class="empty-state">
+                    <svg fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+                    </svg>
+                    <p>Initializing Gemini API...</p>
+                </div>
+            </div>
+
+            <div class="input-section">
+                <textarea
+                    id="promptInput"
+                    placeholder="Ask me anything..."
+                    rows="3"
+                    disabled
+                ></textarea>
+                <button
+                    id="sendButton"
+                    disabled
+                >Send</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

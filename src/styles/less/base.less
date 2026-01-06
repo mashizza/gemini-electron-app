@@ -1,0 +1,46 @@
+// ========================================
+// RESET & BASE STYLES
+// ========================================
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: @primary;
+  --secondary: @secondary;
+  --accent: @accent;
+  --accent-hover: @accent-hover;
+  --text: @text;
+  --text-secondary: @text-secondary;
+  --border: @border;
+  --bg-primary: @bg-primary;
+  --bg-secondary: @bg-secondary;
+  --success: @success;
+  --error: @error;
+}
+
+body {
+  font-family: @font-family;
+  background: linear-gradient(135deg, @bg-primary 0%, #0f1823 100%);
+  color: @text;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+// ========================================
+// CONTAINER
+// ========================================
+
+.container {
+  .flexColumn();
+  height: 100vh;
+  padding: @spacing-2xl;
+  gap: @spacing-xl;
+  margin: 0 auto;
+  background: linear-gradient(180deg, rgba(17, 24, 39, 0.95) 0%, rgba(15, 23, 35, 0.98) 100%);
+}

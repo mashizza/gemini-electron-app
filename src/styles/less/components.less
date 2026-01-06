@@ -1,0 +1,221 @@
+// ========================================
+// HEADER COMPONENT
+// ========================================
+
+.header {
+  text-align: center;
+  margin-bottom: @spacing-md;
+  .slideDown();
+
+  h1 {
+    font-size: @font-size-xl;
+    font-weight: 700;
+    background: linear-gradient(135deg, @accent 0%, #60a5fa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: @spacing-sm;
+    letter-spacing: -0.5px;
+  }
+
+  p {
+    color: @text-secondary;
+    font-size: @font-size-sm;
+  }
+}
+
+// ========================================
+// SETUP SECTION
+// ========================================
+
+.setup-section {
+  .flex(row, center, center);
+  gap: @spacing-md;
+  .fadeIn(0.2s);
+}
+
+// ========================================
+// STATUS MESSAGE
+// ========================================
+
+.status {
+  padding: @spacing-md @spacing-lg;
+  border-radius: @radius-md;
+  font-size: @font-size-sm;
+  font-weight: 500;
+  text-align: center;
+  display: none;
+
+  &.visible {
+    display: block;
+  }
+
+  &.success {
+    background: rgba(16, 185, 129, 0.1);
+    color: @success;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+  }
+
+  &.error {
+    background: rgba(239, 68, 68, 0.1);
+    color: @error;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+  }
+}
+
+// ========================================
+// CHAT CONTAINER
+// ========================================
+
+.chat-container {
+  .flexColumn();
+  flex: 1;
+  gap: @spacing-lg;
+  min-height: 0;
+  .fadeIn(0.4s);
+}
+
+// ========================================
+// MESSAGES
+// ========================================
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: @spacing-md;
+  padding: @spacing-xs;
+  .customScrollbar();
+}
+
+.message {
+  display: flex;
+  width: 100%;
+  .messageSlide();
+
+  &.user {
+    justify-content: flex-end;
+  }
+
+  &.assistant {
+    justify-content: flex-start;
+  }
+}
+
+.message-content {
+  max-width: 70%;
+  padding: @spacing-md @spacing-lg;
+  border-radius: @radius-xl;
+  font-size: @font-size-base;
+  line-height: 1.6;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.message.user .message-content {
+  background: @accent;
+  color: white;
+  border-bottom-right-radius: @radius-sm;
+}
+
+.message.assistant .message-content {
+  background: @secondary;
+  color: @text;
+  border-bottom-left-radius: @radius-sm;
+  border: 1px solid @border;
+}
+
+.message.error .message-content {
+  background: rgba(239, 68, 68, 0.1);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+// ========================================
+// LOADING INDICATOR
+// ========================================
+
+.loading {
+  .flex(row, center, flex-start);
+  gap: @spacing-md;
+  padding: @spacing-md @spacing-lg;
+  background: @secondary;
+  border: 1px solid @border;
+  border-radius: @radius-xl;
+  color: @text-secondary;
+  font-size: @font-size-base;
+}
+
+.loading-dots {
+  display: inline-flex;
+  gap: @spacing-sm;
+}
+
+.dot {
+  width: @spacing-xs;
+  height: @spacing-xs;
+  border-radius: 50%;
+  background: @accent;
+  .bounce();
+
+  &:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  &:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+}
+
+// ========================================
+// INPUT SECTION
+// ========================================
+
+.input-section {
+  .flex(row, flex-end, flex-end);
+  gap: @spacing-md;
+  width: 100%;
+  .slideUp();
+
+  textarea {
+    flex: 1;
+    min-width: 0;
+    .inputBase();
+    resize: none;
+    max-height: 120px;
+    width: 80vw;
+  }
+
+  button {
+    .buttonPrimary();
+    align-self: flex-end;
+    flex-shrink: 0;
+    width: 80px;
+    padding: @spacing-md;
+  }
+}
+
+// ========================================
+// EMPTY STATE
+// ========================================
+
+.empty-state {
+  .flexColumn();
+  flex: 1;
+  gap: @spacing-lg;
+  color: @text-secondary;
+  text-align: center;
+
+  svg {
+    width: 64px;
+    height: 64px;
+    opacity: 0.3;
+  }
+
+  p {
+    font-size: @font-size-base;
+    max-width: 300px;
+  }
+}
